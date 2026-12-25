@@ -1,0 +1,34 @@
+{
+  "titulo": "Viagem de exemplo",
+  "descricao": "Dados ilustrativos para experimentar o painel.",
+  "transporte": {
+    "rodagem_km": 600,
+    "consumo_km_l": 12,
+    "consumo_alternativo_km_l": 10,
+    "preco_litro": 6.40
+  },
+  "opcoes": [
+    { "periodo": "5 dias", "compras": "2 dias", "avaliacao": "Um pernoite na estrada." },
+    { "periodo": "6 dias", "compras": "2 dias", "avaliacao": "Um dia adicional para passeio." }
+  ],
+  "dias": [
+    {
+      "dia": "Dia 1",
+      "titulo": "Estrada e piscina",
+      "agenda": ["Sair às 8h, com uma pausa para almoço.", "Confirmar o horário da piscina antes de reservar."],
+      "trechos": [{ "origem": "Campinas, SP", "destino": "Jundiaí, SP" }]
+    },
+    {
+      "dia": "Dias seguintes",
+      "titulo": "Compras e passeios",
+      "agenda": ["Confirmar horários e guardar os comprovantes de compra."]
+    }
+  ],
+  "custos": [
+    { "item": "Pedágios", "grupo": "viagem", "valor": 80, "status": "Exemplo" },
+    { "item": "Hospedagem", "grupo": "viagem", "valor": [550, 700], "status": "Exemplo" },
+    { "item": "Refeições", "grupo": "viagem", "valor": null, "status": "A cotar" },
+    { "item": "Compras", "grupo": "compras", "valor": null, "status": "A definir" }
+  ],
+  "checklist": ["Confirmar ocupação e piscina.", "Conferir pedágios e obras.", "Salvar o painel no celular."]
+}
