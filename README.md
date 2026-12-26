@@ -1,24 +1,36 @@
 # Planejador de viagem de carro
 
-Organize a ida, a volta e as paradas em um painel que abre no celular ou no computador. O painel reúne links para navegação, despesas em reais e o que falta confirmar.
+Painel HTML para organizar os dias da viagem, abrir paradas no Waze, ver o corredor no Maps e recalcular o orçamento. O arquivo abre no celular ou computador sem servidor e sem acesso à internet. Os links externos abrem no aplicativo ou site.
 
-## Abrir o painel de exemplo
+## Abrir o painel
 
 Com Python 3 instalado, rode no PowerShell a partir da pasta do repositório.
 
 ```powershell
-python .\gerar_painel.py .\data\viagem.exemplo.json
+python .\gerar_painel.py .\data\viagem.exemplo.json --saida .\local\exemplo.html
 ```
 
-Abra `local/painel.html`. O painel abre sem internet. As rotas e páginas citadas abrem nos aplicativos ou sites correspondentes.
+Abra `local/exemplo.html`. Para a viagem real, copie o JSON de exemplo para `local/viagem.json` se ainda não tiver um arquivo e rode `python .\gerar_painel.py .\local\viagem.json`. O painel fica em `local/painel.html`.
 
-## Usar os dados da viagem
+## Usar a tela
 
-Copie `data/viagem.exemplo.json` para `local/viagem.json` uma vez e edite a cópia. Depois de alterar os dados, rode `python .\gerar_painel.py .\local\viagem.json`. Use `--saida local/exemplo.html` para gerar o exemplo sem substituir o painel da viagem.
+- **Trajetos.** Abra o próximo ponto ou destino no Waze. O Maps mostra os pontos intermediários do corredor. Em **Ajustar tempo**, mude saída, direção, pausas ou margem e veja a nova janela de chegada. Consulte trânsito e horário de saída no Waze.
+- **Orçamento.** Mude rodagem, consumo e preço do litro. Abra cada despesa para alterar quantidade e preço unitário. Um teto maior cria uma faixa. Os subtotais mostram as pendências e as compras têm valor próprio.
+- **Pesquisa.** Use a busca para localizar um dia, parada, despesa ou fonte. Consulte também [fontes para atualizar a viagem](docs/fontes.md) e o [checklist de estrada e fronteira](docs/checklist.md).
+- **Salvar alterações.** Baixe o JSON atualizado no rodapé. Guarde-o em `local/` e use-o como entrada do gerador na próxima vez. Restaurar valores retorna ao cenário incorporado no HTML.
 
-- `rodagem_km` é a distância total de ida, volta e deslocamentos locais. O cálculo usa `rodagem_km ÷ consumo_km_l × preco_litro` e mostra o efeito de um segundo consumo, quando informado.
-- `dias` reúne o roteiro e as janelas com pausas. Cada `trecho` pode informar origem, destino e pontos intermediários para o Maps. O link Waze busca o destino do trecho.
-- Em `custos`, use `valor` em reais, um intervalo `[mínimo, máximo]` ou `null` para cotação pendente. Preencha `status`, `fonte` e `consultado_em` de acordo com a origem do dado. O orçamento soma as quantias disponíveis e indica o que falta.
-- Use `opcoes` para comparar datas e `checklist` para guardar lembretes. Consulte também o [checklist de estrada e fronteira](docs/checklist.md).
+## Editar os dados
 
-O diretório `local/` é ignorado pelo Git. Guarde nele as datas reais, os endereços, as cotações, as referências de reserva e o painel preenchido. Compartilhe o arquivo HTML pelo canal privado da família.
+| Campo | Uso |
+| --- | --- |
+| `transporte` | `rodagem_km` inclui ida, volta e deslocamentos locais. Gasolina usa distância ÷ consumo × preço do litro. `consumo_alternativo_km_l` oferece uma simulação. |
+| `dias[].trechos[]` | `via` traz até três pontos intermediários no Maps. `pontos` lista paradas para abrir individualmente no Waze. Informe `nome`, `local` e, quando verificadas, `coordenadas` como `[latitude, longitude]`. Use `coordenadas` no próprio trecho para o destino. |
+| `dias[].trechos[].previsao` | `km`, `saida` em `HH:MM`, `direcao_min`, `pausas_min` e `margem_min`. Registre `fonte`, `consultado_em` e `status`. |
+| `custos[]` | `grupo` é `viagem` ou `compras`. As categorias de viagem são `pedagios`, `hospedagem`, `refeicoes`, `ingressos`, `estacionamento`, `travessia` e `outros`. Informe `valor` em reais, uma faixa `[mínimo, máximo]` ou `null`. Com `quantidade`, o valor é unitário. Sem ela, o valor é o total da linha. |
+| `fontes[]` | Inclua `titulo`, `tipo`, `url`, `consultado_em` e `nota`. |
+
+O HTML inclui os dados do JSON. Mantenha o roteiro real, cotações, datas e arquivos baixados em `local/`, ignorada pelo Git. Compartilhe o HTML preenchido pelo canal privado da família.
+
+## Usar com Codex
+
+Abra o Codex no repositório. Use `$pesquisar-viagem` para levantar fontes e `$atualizar-painel` para aplicar a pesquisa. Quando quiser delegar uma parte, peça ao Codex para usar o agente `pesquisador_viagem`. As convenções estão em [AGENTS.md](AGENTS.md). [Guia de AGENTS.md](https://learn.chatgpt.com/docs/agent-configuration/agents-md) · [Skills](https://learn.chatgpt.com/docs/build-skills) · [Subagentes](https://learn.chatgpt.com/docs/agent-configuration/subagents).

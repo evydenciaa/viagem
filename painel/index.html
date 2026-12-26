@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>$titulo</title>
+  <style>$estilo</style>
+</head>
+<body>
+  <header class="cabecalho">
+    <div class="largura">
+      <h1>$titulo</h1>
+      <p>$descricao</p>
+      <nav aria-label="Seções do painel">
+        <a href="#roteiro">Trajetos</a>
+        <a href="#orcamento">Orçamento</a>
+        <a href="#pesquisa">Pesquisa e checklist</a>
+      </nav>
+    </div>
+  </header>
+  <main class="largura">
+    <section class="resumo" aria-label="Resumo do orçamento" aria-live="polite">
+      $resumo
+    </section>
+    <section class="busca" aria-label="Busca" hidden>
+      <label for="consulta">Buscar no painel</label>
+      <input id="consulta" type="search" autocomplete="off" placeholder="Ex.: Waze, piscina, pedágio">
+      <p id="situacao-busca" role="status"></p>
+      <ul id="resultados-busca" hidden></ul>
+    </section>
+    <section class="secao" id="roteiro">
+      <h2>Trajetos e horários</h2>
+      <p class="apoio">Abra no Waze a próxima parada ou o destino. Na hora de sair, confira o trânsito no aplicativo.</p>
+      $opcoes
+      <div class="dias">$roteiro</div>
+    </section>
+    <section class="secao" id="orcamento">
+      <h2>Orçamento</h2>
+      <p class="apoio">Abra cada despesa para ajustar a quantidade e o preço unitário. Preencha o teto para simular uma faixa ou deixe o preço em branco enquanto estiver a cotar.</p>
+      <div class="categorias">$custos</div>
+    </section>
+    <section class="secao bloco" id="pesquisa">
+      <h2>Pesquisa e checklist</h2>
+      $fontes
+      <h3>O que conferir</h3>
+      $checklist
+    </section>
+    <footer class="acoes" id="salvar" hidden>
+      <button type="button" class="principal" id="baixar">Baixar dados atualizados</button>
+      <button type="button" id="restaurar">Restaurar valores iniciais</button>
+      <small id="edicao-status" role="status">As alterações na tela duram até recarregar a página. Baixe o JSON para guardá-las.</small>
+    </footer>
+    <noscript><p>Ative o JavaScript para usar busca, ajustes de horário e recálculo do orçamento.</p></noscript>
+  </main>
+  <script type="application/json" id="dados">$dados</script>
+  <script>$script</script>
+</body>
+</html>
